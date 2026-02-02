@@ -1,18 +1,23 @@
 import About from '../../components/About';
-import Header from '../../components/Header';
 import Herosection from '../../components/HeroSection';
+import Servicess from '../../components/Servicess';
+import Skills from '../../components/Skills';
+import Project from '../../components/Project';
+import MyExperiences from '../../components/MyExperiences';
+import Contact from '../../components/Contact';
 
 export default function Home() {
   return (
     <>
-      <header>
-        <Header />
-      </header>
       <main>
         <Herosection />
         <About />
+        <Skills />
+        <Servicess/>
+        <Project/>
+        <MyExperiences/>
+        <Contact/>
       </main>
-      <footer></footer>
     </>
   );
 }

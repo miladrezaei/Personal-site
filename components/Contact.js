@@ -116,7 +116,7 @@ function Contact() {
             Contact <span className='text-amber-400'>Me</span>
           </h2>
           <p className='text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto'>
-            Let's share a coffee and great ideas, or talk about your next big
+            Lets share a coffee and great ideas, or talk about your next big
             project.
           </p>
         </div>

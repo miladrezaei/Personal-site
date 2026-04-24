@@ -1,3 +1,4 @@
+'use client';
 import {
   FaHtml5,
   FaCss3Alt,
@@ -45,7 +46,6 @@ export const techColors = {
   WordPress: '#21759B',
   Figma: '#FF7262',
 };
-
 
 export const projectsList = [
   {

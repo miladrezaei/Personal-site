@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaGithub, FaLinkedin, FaTelegram, FaArrowRight } from 'react-icons/fa';
-
+import style from "./HeroSection.module.css"
 function Herosection() {
   const techIcons = [
     { name: 'React', src: '/image/icons/react.svg', color: '#61DAFB' },
@@ -164,44 +164,6 @@ function Herosection() {
           </div>
         </div>
       </div>
-
-     
-      <style jsx global>{`
-        @keyframes spin-slow {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-        @keyframes spin-slow-reverse {
-          from {
-            transform: rotate(360deg);
-          }
-          to {
-            transform: rotate(0deg);
-          }
-        }
-        @keyframes bounce-slow {
-          0%,
-          100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-5px);
-          }
-        }
-        .animate-spin-slow {
-          animation: spin-slow 25s linear infinite;
-        }
-        .animate-spin-slow-reverse {
-          animation: spin-slow-reverse 30s linear infinite;
-        }
-        .animate-bounce-slow {
-          animation: bounce-slow 2.5s ease-in-out infinite;
-        }
-      `}</style>
     </section>
   );
 }

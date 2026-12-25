@@ -1,7 +1,11 @@
+'use client';
+import { useTranslation } from 'react-i18next';
 import Image from 'next/image';
 import Link from 'next/link';
 
 function ProjectCard({ project, techIcons, techColors }) {
+  const { t } = useTranslation();
+
   const { title, description, images, technologies, link } = project;
 
   return (
@@ -20,7 +24,7 @@ function ProjectCard({ project, techIcons, techColors }) {
         >
           <Image
             src={images[0]}
-            alt={title}
+            alt={t(title)}
             width={600}
             height={400}
             className='w-full h-48 md:h-56 object-cover rounded-xl 
@@ -47,13 +51,13 @@ function ProjectCard({ project, techIcons, techColors }) {
             className='text-xl md:text-2xl font-bold text-white 
                        group-hover/title:text-amber-400 transition-colors duration-300'
           >
-            {title}
+            {t(title)}
           </h3>
         </a>
 
       
         <p className='text-slate-300/90 text-sm md:text-base leading-relaxed line-clamp-2'>
-          {description}
+          {t(description)}
         </p>
 
         
@@ -102,9 +106,9 @@ function ProjectCard({ project, techIcons, techColors }) {
                      transition-all duration-300 hover:scale-[1.02]
                      active:scale-95 group/btn'
           >
-            <span>View Project</span>
+            <span>{link.startsWith('/') ? t('projects.preview') : t('projects.code')}</span>
             <svg
-              className='w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300'
+              className='rtl:rotate-180 w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300'
               fill='none'
               stroke='currentColor'
               viewBox='0 0 24 24'
@@ -122,7 +126,7 @@ function ProjectCard({ project, techIcons, techColors }) {
 
       
       <div
-        className='absolute -right-10 -top-10 w-40 h-40 
+        className='pointer-events-none absolute -right-10 -top-10 w-40 h-40
                     bg-gradient-to-br from-amber-500/5 to-transparent 
                     rounded-full blur-xl group-hover:scale-125 transition-transform duration-700'
       />

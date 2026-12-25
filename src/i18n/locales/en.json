@@ -1,0 +1,256 @@
+{
+  "metadata": {
+    "home": {
+      "title": "Milad Rezaei Jahed | Front-end Developer",
+      "description": "Milad Rezaei Jahed, front-end developer at Amina Group with 3 years of experience building interfaces with React and Next.js."
+    },
+    "projects": {
+      "title": "Projects | Milad Rezaei Jahed",
+      "description": "Explore front-end projects by Milad Rezaei Jahed."
+    },
+    "resume": {
+      "title": "CV | Milad Rezaei Jahed",
+      "description": "Experience, education and technical skills of Milad Rezaei Jahed."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "expertise": "My Expertise",
+    "portfolio": "Portfolio",
+    "experience": "My Experiences",
+    "toggle": "Toggle navigation",
+    "firstName": "Milad",
+    "shortRole": "Frontend Dev",
+    "cv": "View CV",
+    "switchLanguage": "فارسی",
+    "skills": "Skills",
+    "projects": "Projects"
+  },
+  "common": {
+    "name": "Milad Rezaei Jahed",
+    "connect": "Connect With Me",
+    "role": "Front-end Developer",
+    "touch": "Get In Touch"
+  },
+  "footer": {
+    "role": "Frontend Developer",
+    "intro": "Passionate frontend developer creating modern, responsive web experiences with React, Next.js, and cutting-edge technologies.",
+    "quickLinks": "Quick Links",
+    "message": "Feel free to reach out for collaborations or opportunities",
+    "top": "Back to Top",
+    "scroll": "Scroll to top",
+    "made": "Made with",
+    "coffee": "and lots of coffee"
+  },
+  "social": {
+    "telegram": "Telegram",
+    "github": "GitHub",
+    "instagram": "Instagram"
+  },
+  "hero": {
+    "alt": "Milad Rezaei Jahed - Frontend Developer",
+    "hello": "Hello, I’m",
+    "work": "View My Work",
+    "scroll": "Scroll Down",
+    "intro": "At Amina Group, I build responsive interfaces with React and Next.js.",
+    "experience_one": "I have {{count}} year of front-end development experience.",
+    "experience_other": "I have {{count}} years of front-end development experience.",
+    "years_one": "Year Exp",
+    "years_other": "Years Exp"
+  },
+  "about": {
+    "title": {
+      "prefix": "About",
+      "accent": "Me"
+    },
+    "badge": "Get to know me",
+    "bio": "I’m Milad, a master’s student in e-commerce. I started designing WordPress sites in 2021. Working on page layouts and online stores got me interested in how interfaces work behind the scenes.",
+    "experience": "I have 3 years of front-end experience, including the past year at Amina Group. I use React and Next.js to build pages, Tailwind CSS and MUI to style them, and Recharts to turn data into charts.",
+    "frontend": "Frontend",
+    "styling": "Styling",
+    "projects": "View Projects"
+  },
+  "skills": {
+    "title": {
+      "prefix": "My",
+      "accent": "Expertise"
+    },
+    "badge": "Technical Skills",
+    "intro": "My daily stack at Amina Group includes React, Next.js, Tailwind CSS, MUI and Recharts.",
+    "proficiency": "Proficiency",
+    "beginner": "Beginner",
+    "expert": "Expert",
+    "technologies": "Technologies",
+    "average": "Average Skill Level",
+    "learning": "Continuous Learning"
+  },
+  "projects": {
+    "title": {
+      "prefix": "My",
+      "accent": "Portfolio"
+    },
+    "badge": "Featured Projects",
+    "intro": "A selection of my work with Next.js, from food menus to online stores.",
+    "all": "See All Projects",
+    "pageTitle": "My Projects",
+    "pageIntro": "Explore my front-end projects and the tools I used to build each one.",
+    "preview": "View Screenshot",
+    "code": "View Code",
+    "food": {
+      "title": "Milad Food",
+      "description": "A food menu with categories and individual dish pages."
+    },
+    "car": {
+      "title": "Milad Car",
+      "description": "A car catalog with filters for price, body type and country."
+    },
+    "apple": {
+      "title": "Apple Store",
+      "description": "A storefront for browsing Apple products and promotions."
+    },
+    "crypto": {
+      "title": "Crypto App",
+      "description": "A cryptocurrency table with prices, market changes and trend charts."
+    },
+    "store": {
+      "title": "Apple Store Landing Page",
+      "description": "A Persian storefront featuring product categories and Apple Vision Pro."
+    }
+  },
+  "services": {
+    "title": {
+      "prefix": "Professional",
+      "accent": "Services"
+    },
+    "badge": "My Services",
+    "intro": "I build React and Next.js applications, WordPress sites and WooCommerce stores.",
+    "completed": "Projects Completed",
+    "satisfaction": "Client Satisfaction",
+    "process": "My Process",
+    "collaboration": "Detailed phase with client collaboration",
+    "ready": "Ready to Start?",
+    "discuss": "Let’s discuss your project requirements",
+    "frontend": "Front End Development",
+    "frontendIntro": "Creating a modern and responsive user interface with the latest web technologies such as React and Next.js.",
+    "wordpress": "WordPress Development",
+    "wordpressIntro": "Design and develop professional websites with WordPress, optimized for SEO and excellent user experience.",
+    "styling": "Tailwind CSS and MUI",
+    "charts": "Data Visualization with Recharts",
+    "responsive": "Responsive Design",
+    "performance": "Performance Optimization",
+    "themes": "Custom Themes",
+    "seo": "SEO Optimization",
+    "plan": "Discovery & Planning",
+    "develop": "Design & Development",
+    "test": "Testing & Deployment",
+    "support": "Support & Maintenance"
+  },
+  "experience": {
+    "title": "My Experiences",
+    "intro": "I started in WordPress design and now work as a front-end developer at Amina Group.",
+    "tools": "Technologies Used:",
+    "present": "Present",
+    "amina": {
+      "jobTitle": "Front-end Developer",
+      "companyName": "Amina Group",
+      "description": "I develop the Shambeh dashboard for tracking staff activity, managing leave and submitting work reports. I use Recharts to visualize trends and present AI-generated analyses of team reports to managers."
+    },
+    "rasta": {
+      "jobTitle": "Front-end Developer",
+      "companyName": "Rastanovin",
+      "description": "Built React interfaces with JavaScript, MUI and Tailwind CSS."
+    },
+    "mento": {
+      "jobTitle": "Front-end and WordPress Developer",
+      "companyName": "Mentoweb",
+      "description": "Developed WordPress sites and WooCommerce stores with Elementor, PHP and JavaScript."
+    },
+    "pishro": {
+      "jobTitle": "Web Designer",
+      "companyName": "Pishro Fanavar",
+      "description": "Designed WordPress pages and online stores using Elementor and WooCommerce."
+    }
+  },
+  "contact": {
+    "title": {
+      "prefix": "Contact",
+      "accent": "Me"
+    },
+    "intro": "Let’s share a coffee and great ideas, or talk about your next big project.",
+    "form": "Send a Message",
+    "name": "Your Name",
+    "emailLabel": "Email Address",
+    "message": "Your Message",
+    "directLink": "email me directly",
+    "info": "Contact Information",
+    "connect": "Connect",
+    "prefer": "Prefer direct communication?",
+    "direct": "Email Me Directly",
+    "fast": "⚡ Quick Response",
+    "response": "I typically respond within 24 hours",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "city": "Tehran, Iran",
+    "sending": "Sending…",
+    "submit": "Send Message",
+    "sent": "Message sent. Thank you!",
+    "invalid": "Check your name, email and message.",
+    "nameHint": "John Doe",
+    "messageHint": "Tell me about your project...",
+    "error": "Could not send your message. Try again or"
+  },
+  "resume": {
+    "jobs": [
+      {
+        "title": "Front-end Developer",
+        "organization": "Aramesh Gostaran Mina (Amina Group)",
+        "date": "Bahman 1404 – Present"
+      },
+      {
+        "title": "Front-end Developer",
+        "organization": "Rastanovin Novin Raya (Motamayez)",
+        "date": "Ordibehesht 1404 – Shahrivar 1404"
+      },
+      {
+        "title": "Web Designer & Developer",
+        "organization": "Mentoweb",
+        "date": "Khordad 1403 – Khordad 1404"
+      }
+    ],
+    "education": [
+      {
+        "title": "M.Sc. in Information Technology Engineering, E-Commerce",
+        "organization": "Islamic Azad University, South Tehran Branch",
+        "date": "1404 – Present"
+      },
+      {
+        "title": "B.Sc. in Computer Engineering, Software Engineering",
+        "organization": "Islamic Azad University, South Tehran Branch",
+        "date": "1401 – 1404"
+      },
+      {
+        "title": "Associate Degree in Computer Engineering, Software",
+        "organization": "Islamic Azad University, East Tehran Branch, Faculty of Engineering",
+        "date": "1398 – 1401"
+      }
+    ],
+    "role": "Front-end Developer · Tehran, Iran",
+    "english": "Download English CV (PDF)",
+    "persian": "Download Persian CV (PDF)",
+    "about": "About Me",
+    "profile": "Hi, I’m Milad Rezaei Jahed. I’ve worked in front-end development for three years. I enjoy building modern, responsive interfaces, especially with React.js, Next.js and Material UI.",
+    "values": "I value clean code, continuous learning and solving problems with a team. I look for projects that challenge me to learn new skills and apply them to real problems.",
+    "git": "My front-end projects and exercises are on",
+    "work": "Work Experience",
+    "calendar": "Dates follow the Persian calendar.",
+    "skills": "Skills",
+    "educationTitle": "Education",
+    "languages": "Languages",
+    "levels": "Persian (native) · English (intermediate)",
+    "print": "Print",
+    "thanks": ". Thank you for taking the time to read my profile. ♥"
+  }
+}

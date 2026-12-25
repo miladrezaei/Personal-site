@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import { myexperiences } from '../template/myexperiences';
 
-function MyExperiences() {
+function MyExperiences({ t, lang }) {
+  const year = new Intl.NumberFormat(lang, { useGrouping: false });
+
   return (
     <section
       id='MyExperiences'
@@ -10,22 +12,20 @@ function MyExperiences() {
       <div className='max-w-6xl w-full'>
         <div className='text-center mb-12 md:mb-16'>
           <h2 className='text-4xl text-amber-400 md:text-5xl lg:text-6xl font-bold mb-4'>
-            My Experiences
+            {t('experience.title')}
           </h2>
           <p className='text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto px-4'>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Accusantium
-            consectetur praesentium obcaecati! Omnis odio totam nostrum, harum
-            accusantium veritatis debitis sapiente aliquam laudantium voluptate
-            incidunt corporis itaque, dicta suscipit neque?
+            {t('experience.intro')}
           </p>
         </div>
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8'>
           {myexperiences.map(
             ({
               id,
               jobTitle,
               companyName,
               logo,
+              website,
               tools,
               description,
               started,
@@ -44,39 +44,46 @@ function MyExperiences() {
                   >
                     <Image
                       src={logo}
-                      alt={companyName}
+                      alt={t(companyName)}
                       fill
                       className='object-contain p-1'
                       sizes='(max-width: 768px) 80px, 100px'
                     />
                   </div>
-                  <div className='text-right'>
+                  <div className='text-end'>
                     <span
                       className='inline-block px-3 py-1 text-xs md:text-sm 
                                    bg-slate-900/70 text-slate-300 rounded-full 
                                    border border-slate-600'
                     >
-                      {started} - {end}
+                      {year.format(started)}
+                      {started !== end && (
+                        <> – {typeof end === 'string' ? t(end) : year.format(end)}</>
+                      )}
                     </span>
                   </div>
                 </div>
                 <div className='space-y-4'>
                   <div>
                     <h3 className='text-xl md:text-2xl font-bold text-white mb-1'>
-                      {jobTitle}
+                      {t(jobTitle)}
                     </h3>
                     <p className='text-lg md:text-xl text-amber-400 font-medium'>
-                      {companyName}
+                      {website ? (
+                        <a href={website} target='_blank' rel='noopener noreferrer' className='hover:underline'>
+                          {t(companyName)}
+                        </a>
+                      ) : t(companyName)}
                     </p>
                   </div>
 
                   <p className='text-slate-400 leading-relaxed text-sm md:text-base'>
-                    {description || 'No description available'}
+                    {t(description)}
                   </p>
                   {tools && Array.isArray(tools) && tools.length > 0 && (
                     <div className='pt-4 border-t border-slate-700/50'>
                       <p className='text-slate-400 text-sm mb-2'>
-                        Technologies Used:
+                        {t('experience.tools')}
                       </p>
                       <div className='flex flex-wrap gap-2'>
                         {tools.map((tool, index) => (

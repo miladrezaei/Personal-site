@@ -1,16 +1,19 @@
 'use client';
+import { useTranslation } from 'react-i18next';
 
+import Link from 'next/link';
 import {
   FaHeart,
   FaTelegram,
   FaGithub,
-  FaLinkedin,
   FaInstagram,
   FaArrowUp,
 } from 'react-icons/fa';
-import {style}from"./Footer.module.css"
+import './Footer.module.css';
 
 function Footer() {
+  const { t, i18n } = useTranslation();
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -21,42 +24,36 @@ function Footer() {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#aboutme' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
+    { name: t('nav.home'), href: `/${i18n.language}#home` },
+    { name: t('nav.about'), href: `/${i18n.language}#aboutme` },
+    { name: t('nav.skills'), href: `/${i18n.language}#MyExpertise` },
+    { name: t('nav.projects'), href: `/${i18n.language}#portfolio` },
+    { name: t('nav.contact'), href: `/${i18n.language}#contact` },
   ];
 
   const socialLinks = [
     {
-      name: 'Telegram',
+      name: t('social.telegram'),
       icon: FaTelegram,
-      href: 'https://t.me/',
+      href: 'https://t.me/miladrj_dev',
       color: 'hover:text-blue-400',
     },
     {
-      name: 'GitHub',
+      name: t('social.github'),
       icon: FaGithub,
-      href: 'https://github.com/',
+      href: 'https://github.com/miladrezaei',
       color: 'hover:text-gray-300',
     },
     {
-      name: 'LinkedIn',
-      icon: FaLinkedin,
-      href: 'https://linkedin.com/in/',
-      color: 'hover:text-blue-500',
-    },
-    {
-      name: 'Instagram',
+      name: t('social.instagram'),
       icon: FaInstagram,
-      href: 'https://instagram.com/',
+      href: 'https://instagram.com/_miladev',
       color: 'hover:text-pink-500',
     },
   ];
 
   return (
-    <footer className='relative bg-gradient-to-b from-slate-900 to-slate-950 pt-16 pb-8 px-4 overflow-hidden'>
+    <footer className='print:hidden relative bg-gradient-to-b from-slate-900 to-slate-950 pt-16 pb-8 px-4 overflow-hidden'>
       <div className='absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent'></div>
       <div className='absolute -top-20 left-1/4 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl'></div>
       <div className='absolute -top-10 right-1/4 w-48 h-48 bg-purple-500/5 rounded-full blur-3xl'></div>
@@ -69,23 +66,22 @@ function Footer() {
                 <span className='text-white font-bold text-xl'>MR</span>
               </div>
               <div>
-                <h3 className='text-2xl font-bold text-white'>Milad Rezaei</h3>
-                <p className='text-amber-400 text-sm'>Frontend Developer</p>
+                <h3 className='text-2xl font-bold text-white'>{t('common.name')}</h3>
+                <p className='text-amber-400 text-sm'>{t('footer.role')}</p>
               </div>
             </div>
             <p className='text-slate-300 leading-relaxed max-w-xl'>
-              Passionate frontend developer creating modern, responsive web
-              experiences with React, Next.js, and cutting-edge technologies.
+              {t('footer.intro')}
             </p>
           </div>
           <div>
             <h4 className='text-xl font-bold text-white mb-6 pb-2 border-b border-slate-700/50'>
-              Quick Links
+              {t('footer.quickLinks')}
             </h4>
             <ul className='space-y-3'>
               {footerLinks.map((link) => (
                 <li key={link.name}>
-                  <a
+                  <Link
                     href={link.href}
                     className='text-slate-400 hover:text-amber-400 transition-colors duration-300 
                              flex items-center gap-2 group'
@@ -95,14 +91,14 @@ function Footer() {
                                   group-hover:opacity-100 transition-opacity duration-300'
                     ></div>
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
             <h4 className='text-xl font-bold text-white mb-6 pb-2 border-b border-slate-700/50'>
-              Connect With Me
+              {t('common.connect')}
             </h4>
             <div className='flex gap-4 mb-6'>
               {socialLinks.map((social) => {
@@ -124,19 +120,18 @@ function Footer() {
               })}
             </div>
             <p className='text-slate-400 text-sm'>
-              Feel free to reach out for collaborations or opportunities
+              {t('footer.message')}
             </p>
           </div>
         </div>
         <div className='border-t border-slate-800/50 my-8'></div>
         <div className='flex flex-col md:flex-row items-center justify-between gap-6'>
-          <div className='text-center md:text-left'>
+          <div className='text-center md:text-start'>
             {/* <p className='text-slate-400'>
-              © {currentYear} Milad Rezaei. All rights reserved.
+              © {currentYear} {t('common.name')}. All rights reserved.
             </p> */}
             <p className='text-slate-500 text-md mt-1 flex items-center justify-center md:justify-start gap-1'>
-              Made with <FaHeart className='text-red-500 w-3 h-3' /> and lots of
-              coffee
+              {t('footer.made')} <FaHeart className='text-red-500 w-3 h-3' /> {t('footer.coffee')}
             </p>
           </div>
           <button
@@ -145,9 +140,9 @@ function Footer() {
                      bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 
                      text-slate-400 hover:text-amber-400 rounded-xl
                      transition-all duration-300 hover:scale-105 hover:border-amber-500/50'
-            aria-label='Scroll to top'
+            aria-label={t('footer.scroll')}
           >
-            <span>Back to Top</span>
+            <span>{t('footer.top')}</span>
             <FaArrowUp className='w-4 h-4 group-hover:-translate-y-1 transition-transform duration-300' />
           </button>
         </div>
@@ -177,10 +172,10 @@ function Footer() {
             key={i}
             className='absolute w-1 h-1 bg-amber-400/20 rounded-full'
             style={{
-              left: `${Math.random() * 100}%`,
-              bottom: `${Math.random() * 100}%`,
-              animation: `float ${3 + Math.random() * 5}s infinite ease-in-out`,
-              animationDelay: `${Math.random() * 2}s`,
+              left: `${(i * 37) % 100}%`,
+              bottom: `${(i * 61) % 100}%`,
+              animation: `float ${3 + (i % 5)}s infinite ease-in-out`,
+              animationDelay: `${(i % 10) / 5}s`,
             }}
           ></div>
         ))}

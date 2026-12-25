@@ -1,12 +1,16 @@
 'use client';
+import { useTranslation } from 'react-i18next';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaGithub, FaLinkedin, FaTelegram, FaArrowRight } from 'react-icons/fa';
+import { FaGithub, FaTelegram, FaArrowRight } from 'react-icons/fa';
 import style from "./HeroSection.module.css"
 function Herosection() {
+  const { t, i18n } = useTranslation();
+
+  const years = 3;
   const techIcons = [
-    { name: 'React', src: '/image/icons/react.svg', color: '#61DAFB' },
+    { name: 'React', src: '/image/icons/React.svg', color: '#61DAFB' },
     { name: 'Next.js', src: '/image/icons/next-js.svg', color: '#000000' },
     { name: 'HTML', src: '/image/icons/html.png', color: '#E44D26' },
     { name: 'CSS', src: '/image/icons/CSS.svg', color: '#1572B6' },
@@ -20,7 +24,7 @@ function Herosection() {
   ];
 
   return (
-    <section className='relative min-h-screen flex items-center py-8 md:py-16 px-4 sm:px-6 lg:px-16 overflow-hidden'>
+    <section id='home' className='relative min-h-screen flex items-center py-8 md:py-16 px-4 sm:px-6 lg:px-16 overflow-hidden'>
       
       <div className='absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900'></div>
       <div className='absolute top-0 left-0 w-full h-64 md:h-96 bg-gradient-to-b from-amber-500/10 to-transparent'></div>
@@ -35,25 +39,22 @@ function Herosection() {
             <div className='inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-amber-400/10 rounded-full border border-amber-400/20 w-fit'>
               <div className='w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 animate-pulse'></div>
               <span className='text-amber-400 text-xs sm:text-sm font-medium'>
-                Front-end programmer
+                {t('common.role')}
               </span>
             </div>
 
            
             <div className='space-y-2 sm:space-y-3 md:space-y-4'>
               <p className='text-base sm:text-lg md:text-xl lg:text-2xl text-white font-light'>
-                Hello, Im
+                {t('hero.hello')}
               </p>
 
               <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-5xl font-bold text-amber-400 leading-tight'>
-                Milad Rezaei Jahed
+                {t('common.name')}
               </h1>
             </div>
             <p className='text-sm sm:text-base md:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-2xl'>
-              I am a web developer with 1 year of experience in React and Next.
-              I have a strong foundation in front-end development and am skilled
-              in creating user-friendly and responsive web applications using
-              React and Next.
+              {t('hero.experience', { count: years })} {t('hero.intro')}
             </p>
             <div className='flex flex-col sm:flex-row gap-3 sm:gap-4 mt-4 md:mt-6'>
               <Link
@@ -64,19 +65,19 @@ function Herosection() {
                          hover:to-amber-700 transition-all duration-300 hover:scale-105 
                          hover:shadow-xl hover:shadow-amber-500/20 active:scale-95 text-sm sm:text-base'
               >
-                <span>Get In Touch</span>
-                <FaArrowRight className='w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300' />
+                <span>{t('common.touch')}</span>
+                <FaArrowRight className='rtl:rotate-180 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300' />
               </Link>
               <Link
-                href='/projects'
+                href={`/${i18n.language}/myprojects`}
                 className='group inline-flex items-center justify-center gap-2 sm:gap-3 
                          px-6 sm:px-8 py-3 sm:py-4 border-2 border-slate-600 
                          text-slate-300 font-semibold rounded-lg sm:rounded-xl hover:bg-slate-800/50 
                          hover:border-slate-500 transition-all duration-300 hover:scale-105 
                          hover:shadow-xl active:scale-95 text-sm sm:text-base'
               >
-                <span>View My Work</span>
-                <FaArrowRight className='w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300' />
+                <span>{t('hero.work')}</span>
+                <FaArrowRight className='rtl:rotate-180 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300' />
               </Link>
             </div>
 
@@ -84,6 +85,7 @@ function Herosection() {
             <div className='flex gap-4 sm:gap-6 mt-6 md:mt-8'>
               <Link
                 href='https://github.com/miladrezaei'
+                aria-label={t('social.github')}
                 target='_blank'
                 className='group relative'
               >
@@ -93,17 +95,8 @@ function Herosection() {
                 </div>
               </Link>
               <Link
-                href='https://linkedin.com/in/#'
-                target='_blank'
-                className='group relative'
-              >
-                <div className='absolute inset-0 bg-slate-800 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300'></div>
-                <div className='relative p-2 sm:p-3 text-slate-400 hover:text-white transition-colors duration-300'>
-                  <FaLinkedin className='w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7' />
-                </div>
-              </Link>
-              <Link
-                href='https://t.me/milad_jahedd'
+                href='https://t.me/miladrj_dev'
+                aria-label={t('social.telegram')}
                 target='_blank'
                 className='group relative'
               >
@@ -131,7 +124,7 @@ function Herosection() {
                   <Image
                     className='w-full h-full object-cover transition-transform duration-700'
                     src='/image/profile-pic (25).png'
-                    alt='Milad Rezaei Jahed - Frontend Developer'
+                    alt={t('hero.alt')}
                     width={400}
                     height={400}
                     priority
@@ -146,8 +139,8 @@ function Herosection() {
                               py-1.5 px-3 sm:py-2 sm:px-4 md:py-3 md:px-6 rounded-lg sm:rounded-xl md:rounded-xl 
                               shadow-lg md:shadow-2xl animate-bounce-slow'
                 >
-                  <div className='text-lg sm:text-xl md:text-2xl'>1+</div>
-                  <div className='text-[8px] sm:text-xs'>Years Exp</div>
+                  <div className='text-lg sm:text-xl md:text-2xl'>{years.toLocaleString(i18n.language)}</div>
+                  <div className='text-[8px] sm:text-xs'>{t('hero.years', { count: years })}</div>
                 </div>
               </div>
             </div>
@@ -158,7 +151,7 @@ function Herosection() {
      
       <div className='absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 hidden sm:block'>
         <div className='flex flex-col items-center gap-1 sm:gap-2'>
-          <span className='text-xs sm:text-sm text-slate-400'>Scroll Down</span>
+          <span className='text-xs sm:text-sm text-slate-400'>{t('hero.scroll')}</span>
           <div className='w-5 h-8 sm:w-6 sm:h-10 border-2 border-slate-600 rounded-full flex justify-center'>
             <div className='w-1 h-2 sm:h-3 bg-amber-400 rounded-full mt-2 animate-bounce'></div>
           </div>

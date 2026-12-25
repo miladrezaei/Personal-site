@@ -1,35 +1,36 @@
 import { FaWordpress, FaCode } from 'react-icons/fa6';
 
-function Servicess() {
+function Servicess({ t, lang }) {
   const services = [
     {
       id: 1,
-      title: 'Front End Development',
+      title: t('services.frontend'),
       description:
-        'Creating a modern and responsive user interface with the latest web technologies such as React and Next.js.',
+        t('services.frontendIntro'),
       icon: FaCode,
       color: 'from-amber-500 to-amber-700',
       iconColor: 'text-amber-400',
       features: [
         'React/Next.js',
-        'Tailwind CSS',
-        'Responsive Design',
-        'Performance Optimization',
+        t('services.styling'),
+        t('services.charts'),
+        t('services.responsive'),
+        t('services.performance'),
       ],
     },
     {
       id: 2,
-      title: 'WordPress Development',
+      title: t('services.wordpress'),
       description:
-        'Design and develop professional websites with WordPress, optimized for SEO and excellent user experience.',
+        t('services.wordpressIntro'),
       icon: FaWordpress,
       color: 'from-purple-500 to-purple-700',
       iconColor: 'text-purple-400',
       features: [
-        'Custom Themes',
+        t('services.themes'),
         'WooCommerce',
         'Elementor Pro',
-        'SEO Optimization',
+        t('services.seo'),
       ],
     },
   ];
@@ -51,16 +52,13 @@ function Servicess() {
             className='inline-block px-4 py-2 text-sm font-semibold text-amber-400 
                          bg-amber-400/10 rounded-full border border-amber-400/20 mb-4'
           >
-            My Services
+            {t('services.badge')}
           </span>
           <h2 className='text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6'>
-            Professional <span className='text-amber-400'>Services</span>
+            {t('services.title.prefix')} <span className='text-amber-400'>{t('services.title.accent')}</span>
           </h2>
           <p className='text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto'>
-            My Services Professional Services I have experience and have built
-            many projects in both front-end and WordPress. So the cooperation we
-            can have together is in these two fields, front-end and WordPress,
-            and I hope we can experience good cooperation together.
+            {t('services.intro')}
           </p>
         </div>
 
@@ -126,29 +124,29 @@ function Servicess() {
               <div className='grid grid-cols-2 gap-4'>
                 <div className='bg-slate-800/30 rounded-xl p-6 border border-slate-700/30'>
                   <div className='text-3xl md:text-4xl font-bold text-amber-400 mb-2'>
-                    30+
+                    <bdi dir='ltr'>{(30).toLocaleString(lang)}+</bdi>
                   </div>
-                  <div className='text-slate-300'>Projects Completed</div>
+                  <div className='text-slate-300'>{t('services.completed')}</div>
                 </div>
                 <div className='bg-slate-800/30 rounded-xl p-6 border border-slate-700/30'>
                   <div className='text-3xl md:text-4xl font-bold text-purple-400 mb-2'>
-                    85%
+                    {(0.85).toLocaleString(lang, { style: 'percent' })}
                   </div>
-                  <div className='text-slate-300'>Client Satisfaction</div>
+                  <div className='text-slate-300'>{t('services.satisfaction')}</div>
                 </div>
               </div>
 
            
               <div className='bg-slate-800/40 rounded-2xl p-6 md:p-8 border border-slate-700/50'>
                 <h3 className='text-2xl font-bold text-white mb-6'>
-                  My Process
+                  {t('services.process')}
                 </h3>
                 <div className='space-y-6'>
                   {[
-                    'Discovery & Planning',
-                    'Design & Development',
-                    'Testing & Deployment',
-                    'Support & Maintenance',
+                    t('services.plan'),
+                    t('services.develop'),
+                    t('services.test'),
+                    t('services.support'),
                   ].map((step, index) => (
                     <div key={index} className='flex items-center gap-4'>
                       <div
@@ -157,13 +155,13 @@ function Servicess() {
                                     flex items-center justify-center'
                       >
                         <span className='text-amber-400 font-bold'>
-                          {index + 1}
+                          {(index + 1).toLocaleString(lang)}
                         </span>
                       </div>
                       <div>
                         <h4 className='text-white font-semibold'>{step}</h4>
                         <p className='text-sm text-slate-400'>
-                          Detailed phase with client collaboration
+                          {t('services.collaboration')}
                         </p>
                       </div>
                     </div>
@@ -177,10 +175,10 @@ function Servicess() {
                             p-6 md:p-8 border border-slate-700/50 text-center'
               >
                 <h3 className='text-2xl font-bold text-white mb-4'>
-                  Ready to Start?
+                  {t('services.ready')}
                 </h3>
                 <p className='text-slate-300 mb-6'>
-                  Let&apos;s discuss your project requirements
+                  {t('services.discuss')}
                 </p>
                 <button
                   className='px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 
@@ -188,7 +186,7 @@ function Servicess() {
                                 hover:to-amber-700 transition-all duration-300 hover:scale-105 
                                 active:scale-95 shadow-lg hover:shadow-xl'
                 >
-                  Get In Touch
+                  {t('common.touch')}
                 </button>
               </div>
             </div>

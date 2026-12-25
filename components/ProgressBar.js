@@ -1,5 +1,5 @@
-
 'use client';
+import { useTranslation } from 'react-i18next';
 import {
   FaHtml5,
   FaCss3Alt,
@@ -54,7 +54,7 @@ const ListSkills = [
   },
   {
     id: 10,
-    name: 'My SQL',
+    name: 'MySQL',
     Icon: SiMysql,
     percent: 60,
     color: '#005D85',
@@ -76,6 +76,10 @@ const ListSkills = [
 ];
 
 function ProgressBar() {
+  const { t, i18n } = useTranslation();
+  const percentFormat = new Intl.NumberFormat(i18n.language, { style: 'percent' });
+  const average = ListSkills.reduce((sum, skill) => sum + skill.percent, 0) / ListSkills.length;
+
   return (
     <div className='relative py-8 md:py-12 px-4 overflow-hidden'>
     
@@ -89,13 +93,13 @@ function ProgressBar() {
             className='inline-block px-4 py-2 text-sm font-semibold text-amber-400 
                          bg-amber-400/10 rounded-full border border-amber-400/20 mb-4'
           >
-            Technical Skills
+            {t('skills.badge')}
           </span>
           <h2 className='text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6'>
-            My <span className='text-amber-400'>Expertise</span>
+            {t('skills.title.prefix')} <span className='text-amber-400'>{t('skills.title.accent')}</span>
           </h2>
           <p className='text-base md:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto'>
-            I am always learning and enjoy learning new technology topics.
+            {t('skills.intro')}
           </p>
         </div>
         <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6'>
@@ -108,7 +112,7 @@ function ProgressBar() {
             >
            
               <div className='flex flex-col items-center justify-between mb-4 md:mb-6'>
-                <div className='flex items-center gap-3 md:gap-4'>
+                <div className='flex flex-col sm:flex-row items-center gap-3 md:gap-4'>
                   <div
                     className='relative p-2 md:p-3 rounded-lg md:rounded-xl bg-slate-900/50 border border-slate-700/50 
                              group-hover:scale-110 transition-transform duration-300'
@@ -129,7 +133,7 @@ function ProgressBar() {
                       {name}
                     </h3>
                     <p className='text-xs md:text-sm text-slate-400'>
-                      Proficiency
+                      {t('skills.proficiency')}
                     </p>
                   </div>
                 </div>
@@ -142,7 +146,7 @@ function ProgressBar() {
                                 transition-transform duration-300'
                   >
                     <span className='text-lg md:text-xl lg:text-2xl font-bold text-white'>
-                      {percent}%
+                      {percentFormat.format(percent / 100)}
                     </span>
                   </div>
                   <svg className='absolute inset-0 w-full h-full transform -rotate-90'>
@@ -172,14 +176,14 @@ function ProgressBar() {
               
               <div className='space-y-2 md:space-y-3'>
                 <div className='flex justify-between text-xs md:text-sm'>
-                  <span className='text-slate-300'>Beginner</span>
-                  <span className='text-slate-300'>Expert</span>
+                  <span className='text-slate-300'>{t('skills.beginner')}</span>
+                  <span className='text-slate-300'>{t('skills.expert')}</span>
                 </div>
                 <div className='relative'>
                   <div className='absolute inset-0 bg-slate-700/30 rounded-full h-1.5 md:h-2'></div>
                   <div className='relative h-1.5 md:h-2 rounded-full overflow-hidden'>
                     <div
-                      className='absolute inset-0 rounded-full transition-all duration-1000 ease-out'
+                      className='absolute inset-y-0 start-0 rounded-full transition-all duration-1000 ease-out'
                       style={{
                         width: `${percent}%`,
                         background: `linear-gradient(90deg, ${color}30, ${color})`,
@@ -195,7 +199,7 @@ function ProgressBar() {
                     className='absolute top-1/2 w-3 h-3 md:w-4 md:h-4 rounded-full border border-white 
                               shadow -translate-y-1/2 transition-all duration-1000 ease-out'
                     style={{
-                      left: `calc(${percent}% - 6px)`,
+                      insetInlineStart: `calc(${percent}% - 6px)`,
                       backgroundColor: color,
                       boxShadow: `0 0 8px ${color}`,
                     }}
@@ -204,11 +208,9 @@ function ProgressBar() {
 
               
                 <div className='flex justify-between text-[10px] md:text-xs text-slate-400'>
-                  <span>0%</span>
-                  <span>25%</span>
-                  <span>50%</span>
-                  <span>75%</span>
-                  <span>100%</span>
+                  {[0, 25, 50, 75, 100].map((value) => (
+                    <span key={value}>{percentFormat.format(value / 100)}</span>
+                  ))}
                 </div>
               </div>
 
@@ -230,10 +232,10 @@ function ProgressBar() {
                         p-4 md:p-6 border border-slate-700/50 text-center'
           >
             <div className='text-2xl md:text-3xl lg:text-4xl font-bold text-amber-400 mb-1 md:mb-2'>
-              12+
+              <bdi dir='ltr'>{ListSkills.length.toLocaleString(i18n.language)}+</bdi>
             </div>
             <div className='text-sm md:text-base text-slate-300'>
-              Technologies
+              {t('skills.technologies')}
             </div>
           </div>
           <div
@@ -241,10 +243,10 @@ function ProgressBar() {
                         p-4 md:p-6 border border-slate-700/50 text-center'
           >
             <div className='text-2xl md:text-3xl lg:text-4xl font-bold text-purple-400 mb-1 md:mb-2'>
-              85%
+              {percentFormat.format(average / 100)}
             </div>
             <div className='text-sm md:text-base text-slate-300'>
-              Average Skill Level
+              {t('skills.average')}
             </div>
           </div>
           <div
@@ -255,7 +257,7 @@ function ProgressBar() {
               ∞
             </div>
             <div className='text-sm md:text-base text-slate-300'>
-              Continuous Learning
+              {t('skills.learning')}
             </div>
           </div>
         </div>

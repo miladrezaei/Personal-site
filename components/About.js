@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-function About() {
+function About({ t }) {
   return (
     <section
       id='aboutme'
@@ -23,7 +23,7 @@ function About() {
                   <Image
                     className='w-full h-auto object-cover rounded-2xl grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105'
                     src='/image/milad-rezaei-jahed.jpg'
-                    alt='Milad Rezaei Jahed'
+                    alt={t('common.name')}
                     width={500}
                     height={500}
                     priority
@@ -35,47 +35,38 @@ function About() {
           <div className='order-1 lg:order-2'>
             <div className='max-w-2xl'>
               <span className='inline-block px-4 py-2 text-sm font-semibold text-amber-400 bg-amber-400/10 rounded-full border border-amber-400/20 mb-6'>
-                Get to know me
+                {t('about.badge')}
               </span>
 
               <h2 className='text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6'>
-                About <span className='text-amber-400'>Me</span>
+                {t('about.title.prefix')} <span className='text-amber-400'>{t('about.title.accent')}</span>
               </h2>
 
               <h3 className='text-2xl md:text-3xl font-bold text-amber-300 mb-8'>
-                Milad Rezaei Jahed
+                {t('common.name')}
               </h3>
 
               <div className='space-y-6'>
                 <p className='text-lg text-slate-300 leading-relaxed'>
-                  Hello, I’m Milad, a Master’s student in E‑Commerce. I’m
-                  currently 25 years old. I started my professional journey in
-                  2021 (1400 in the Persian calendar). At first, I worked with
-                  WordPress as a WordPress designer and developer. From the very
-                  beginning, I was interested in front‑end development and eager
-                  to learn skills in this field.
+                  {t('about.bio')}
                 </p>
 
                 <p className='text-lg text-slate-300 leading-relaxed'>
-                  Gradually, I expanded my expertise until I finally became able
-                  to build both large and small projects with React and Next.js,
-                  and to be useful in this domain. To me, the world of front‑end
-                  is like a planet that draws me away from Earth and immerses me
-                  completely.
+                  {t('about.experience')}
                 </p>
 
                 <div className='grid grid-cols-2 gap-4 pt-6 border-t border-slate-700/50'>
                   <div>
                     <h4 className='text-amber-400 font-bold text-xl mb-2'>
-                      Frontend
+                      {t('about.frontend')}
                     </h4>
-                    <p className='text-slate-300'>React, Next.js, JavaScript</p>
+                    <p dir='ltr' className='text-slate-300'>React, Next.js, JavaScript</p>
                   </div>
                   <div>
                     <h4 className='text-amber-400 font-bold text-xl mb-2'>
-                      Styling
+                      {t('about.styling')}
                     </h4>
-                    <p className='text-slate-300'>Tailwind, Matrial Ui, Bootstrap</p>
+                    <p dir='ltr' className='text-slate-300'>Tailwind CSS, MUI, Bootstrap</p>
                   </div>
                 </div>
               </div>
@@ -84,13 +75,13 @@ function About() {
                   href='#contact'
                   className='px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-amber-700 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl'
                 >
-                  Get In Touch
+                  {t('common.touch')}
                 </a>
                 <a
-                  href='#projects'
+                  href='#portfolio'
                   className='px-8 py-3 border-2 border-amber-500 text-amber-500 font-semibold rounded-xl hover:bg-amber-500 hover:text-white transition-all duration-300 hover:scale-105 active:scale-95'
                 >
-                  View Projects
+                  {t('about.projects')}
                 </a>
               </div>
             </div>

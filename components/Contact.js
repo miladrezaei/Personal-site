@@ -1,9 +1,9 @@
 'use client';
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import {
   FaTelegram,
   FaGithub,
-  FaLinkedin,
   FaInstagram,
   FaPaperPlane,
   FaEnvelope,
@@ -13,22 +13,42 @@ import {
 import { SiGmail } from 'react-icons/si';
 
 function Contact() {
+  const { t } = useTranslation();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: '',
   });
 
-  const handleSubmit = (e) => {
+  const [status, setStatus] = useState('');
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // send Form
-    console.log('Form submitted:', formData);
-    
-    setFormData({ name: '', email: '', message: '' });
-    alert('Message sent successfully!');
+    if (status === 'sending') return;
+
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok || !(await response.json()).sent) {
+        setStatus(response.status === 400 ? 'invalid' : 'error');
+        return;
+      }
+
+      setFormData({ name: '', email: '', message: '' });
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   };
 
   const handleChange = (e) => {
+    setStatus('');
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -38,33 +58,25 @@ function Contact() {
   const contactMethods = [
     {
       id: 1,
-      name: 'Telegram',
+      name: t('social.telegram'),
       icon: FaTelegram,
-      link: 'https://t.me/milad_jahedd',
+      link: 'https://t.me/miladrj_dev',
       color: 'from-blue-400 to-blue-600',
       iconColor: 'text-blue-400',
     },
     {
       id: 2,
-      name: 'GitHub',
+      name: t('social.github'),
       icon: FaGithub,
       link: 'https://github.com/miladrezaei',
       color: 'from-gray-700 to-gray-900',
       iconColor: 'text-gray-300',
     },
     {
-      id: 3,
-      name: 'LinkedIn',
-      icon: FaLinkedin,
-      link: 'https://linkedin.com/in/yourusername',
-      color: 'from-blue-600 to-blue-800',
-      iconColor: 'text-blue-400',
-    },
-    {
       id: 4,
-      name: 'Instagram',
+      name: t('social.instagram'),
       icon: FaInstagram,
-      link: 'https://instagram.com/milad.jahedd',
+      link: 'https://instagram.com/_miladev',
       color: 'from-pink-500 to-purple-600',
       iconColor: 'text-pink-400',
     },
@@ -74,22 +86,22 @@ function Contact() {
     {
       id: 1,
       icon: FaEnvelope,
-      title: 'Email',
+      title: t('contact.email'),
       value: 'miladjahedwork@gmail.com',
       color: 'text-amber-400',
     },
     {
       id: 2,
       icon: FaPhone,
-      title: 'Phone',
+      title: t('contact.phone'),
       value: '+98 922 751 5303',
       color: 'text-green-400',
     },
     {
       id: 3,
       icon: FaMapMarkerAlt,
-      title: 'Location',
-      value: 'Tehran, Iran',
+      title: t('contact.location'),
+      value: t('contact.city'),
       color: 'text-red-400',
     },
   ];
@@ -110,14 +122,13 @@ function Contact() {
             className='inline-block px-4 py-2 text-sm font-semibold text-amber-400 
                          bg-amber-400/10 rounded-full border border-amber-400/20 mb-4'
           >
-            Get In Touch
+            {t('common.touch')}
           </span>
           <h2 className='text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6'>
-            Contact <span className='text-amber-400'>Me</span>
+            {t('contact.title.prefix')} <span className='text-amber-400'>{t('contact.title.accent')}</span>
           </h2>
           <p className='text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto'>
-            Lets share a coffee and great ideas, or talk about your next big
-            project.
+            {t('contact.intro')}
           </p>
         </div>
 
@@ -128,17 +139,20 @@ function Contact() {
                           p-6 md:p-8 shadow-xl'
             >
               <h3 className='text-2xl md:text-3xl font-bold text-white mb-6'>
-                Send a Message
+                {t('contact.form')}
               </h3>
 
               <form onSubmit={handleSubmit} className='space-y-6'>
                 <div className='space-y-2'>
-                  <label className='block text-slate-300 font-medium'>
-                    Your Name
+                  <label htmlFor='name' className='block text-slate-300 font-medium'>
+                    {t('contact.name')}
                   </label>
                   <input
                     type='text'
                     name='name'
+                    id='name'
+                    disabled={status === 'sending'}
+                    maxLength={80}
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -146,16 +160,20 @@ function Contact() {
                              rounded-xl text-white placeholder-slate-500
                              focus:outline-none focus:border-amber-500 focus:ring-1 
                              focus:ring-amber-500 transition-all duration-300'
-                    placeholder='John Doe'
+                    placeholder={t('contact.nameHint')}
                   />
                 </div>
                 <div className='space-y-2'>
-                  <label className='block text-slate-300 font-medium'>
-                    Email Address
+                  <label htmlFor='email' className='block text-slate-300 font-medium'>
+                    {t('contact.emailLabel')}
                   </label>
                   <input
                     type='email'
+                    dir='ltr'
                     name='email'
+                    id='email'
+                    disabled={status === 'sending'}
+                    maxLength={254}
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -167,11 +185,15 @@ function Contact() {
                   />
                 </div>
                 <div className='space-y-2'>
-                  <label className='block text-slate-300 font-medium'>
-                    Your Message
+                  <label htmlFor='message' className='block text-slate-300 font-medium'>
+                    {t('contact.message')}
                   </label>
                   <textarea
+                    dir='auto'
                     name='message'
+                    id='message'
+                    disabled={status === 'sending'}
+                    maxLength={4000}
                     value={formData.message}
                     onChange={handleChange}
                     required
@@ -180,11 +202,12 @@ function Contact() {
                              rounded-xl text-white placeholder-slate-500 resize-none
                              focus:outline-none focus:border-amber-500 focus:ring-1 
                              focus:ring-amber-500 transition-all duration-300'
-                    placeholder='Tell me about your project...'
+                    placeholder={t('contact.messageHint')}
                   ></textarea>
                 </div>
                 <button
                   type='submit'
+                  disabled={status === 'sending'}
                   className='group w-full flex items-center justify-center gap-3 
                            px-6 py-4 bg-gradient-to-r from-amber-500 to-amber-600 
                            text-white font-semibold rounded-xl hover:from-amber-600 
@@ -192,9 +215,21 @@ function Contact() {
                            hover:scale-105 hover:shadow-xl hover:shadow-amber-500/20 
                            active:scale-95'
                 >
-                  <span>Send Message</span>
+                  <span>{status === 'sending' ? t('contact.sending') : t('contact.submit')}</span>
                   <FaPaperPlane className='w-5 h-5 group-hover:translate-x-1 transition-transform duration-300' />
                 </button>
+                <p role='status' className='text-slate-200'>
+                  {status === 'sent' && t('contact.sent')}
+                  {status === 'invalid' && t('contact.invalid')}
+                  {status === 'error' && (
+                    <>
+                      {t('contact.error')}{' '}
+                      <a className='text-amber-400 underline' href='mailto:miladjahedwork@gmail.com'>
+                        {t('contact.directLink')}
+                      </a>.
+                    </>
+                  )}
+                </p>
               </form>
             </div>
           </div>
@@ -205,7 +240,7 @@ function Contact() {
                             p-6 md:p-8 shadow-xl'
               >
                 <h3 className='text-2xl md:text-3xl font-bold text-white mb-6'>
-                  Contact Information
+                  {t('contact.info')}
                 </h3>
 
                 <div className='space-y-6'>
@@ -220,7 +255,7 @@ function Contact() {
                         </div>
                         <div>
                           <p className='text-slate-400 text-sm'>{info.title}</p>
-                          <p className='text-white font-medium'>{info.value}</p>
+                          <p dir={info.id === 3 ? 'auto' : 'ltr'} className='text-white font-medium break-all'>{info.value}</p>
                         </div>
                       </div>
                     );
@@ -232,10 +267,10 @@ function Contact() {
                             p-6 md:p-8 shadow-xl'
               >
                 <h3 className='text-2xl md:text-3xl font-bold text-white mb-6'>
-                  Connect With Me
+                  {t('common.connect')}
                 </h3>
 
-                <div className='grid grid-cols-2 gap-4'>
+                <div className='grid grid-cols-1 sm:grid-cols-3 gap-4'>
                   {contactMethods.map((method) => {
                     const Icon = method.icon;
                     return (
@@ -245,7 +280,7 @@ function Contact() {
                         target='_blank'
                         rel='noopener noreferrer'
                         className={`group relative overflow-hidden bg-gradient-to-br ${method.color} 
-                                 rounded-xl border border-slate-700/50 p-4
+                                 rounded-xl border border-slate-700/50 p-2
                                  transition-all duration-300 hover:scale-105 hover:shadow-xl`}
                       >
                         <div
@@ -261,7 +296,7 @@ function Contact() {
                             className='text-slate-300 text-sm opacity-0 group-hover:opacity-100 
                                          transition-opacity duration-300'
                           >
-                            Click to connect
+                            {t('contact.connect')}
                           </span>
                         </div>
                       </a>
@@ -270,7 +305,7 @@ function Contact() {
                 </div>
                 <div className='mt-8 pt-6 border-t border-slate-700/50'>
                   <p className='text-slate-300 text-center mb-4'>
-                    Prefer direct communication?
+                    {t('contact.prefer')}
                   </p>
                   <a
                     href='mailto:miladjahedwork@gmail.com'
@@ -281,7 +316,7 @@ function Contact() {
                              transition-all duration-300 hover:scale-105'
                   >
                     <SiGmail className='w-5 h-5 text-red-400' />
-                    <span>Email Me Directly</span>
+                    <span>{t('contact.direct')}</span>
                   </a>
                 </div>
               </div>
@@ -290,10 +325,10 @@ function Contact() {
                             rounded-2xl border border-amber-500/20 p-6 text-center'
               >
                 <div className='text-amber-400 font-bold text-lg mb-2'>
-                  ⚡ Quick Response
+                  {t('contact.fast')}
                 </div>
                 <p className='text-slate-300'>
-                  I typically respond within 24 hours
+                  {t('contact.response')}
                 </p>
               </div>
             </div>

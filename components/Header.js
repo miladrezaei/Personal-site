@@ -1,18 +1,22 @@
 'use client';
+import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import LanguageSwitch from './LanguageSwitch';
 import { CiUser, CiHome, CiMail } from 'react-icons/ci';
-import { GrProjects, GrTechnology } from 'react-icons/gr';
+import { GrProjects } from 'react-icons/gr';
 import { FaBriefcase } from 'react-icons/fa';
 
 import {
   RiCodeView,
-  RiFileDownloadLine,
+  RiFileTextLine,
   RiMenuLine,
   RiCloseLine,
 } from 'react-icons/ri';
 
 function Header() {
+  const { t, i18n } = useTranslation();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -25,33 +29,33 @@ function Header() {
   }, []);
 
   const navItems = [
-    { id: 'home', label: 'Home', icon: CiHome, href: '/' },
-    { id: 'about', label: 'About', icon: CiUser, href: '#aboutme' },
+    { id: 'home', label: t('nav.home'), icon: CiHome, href: `/${i18n.language}#home` },
+    { id: 'about', label: t('nav.about'), icon: CiUser, href: `/${i18n.language}#aboutme` },
     {
       id: 'MyExpertise',
-      label: 'My Expertise',
+      label: t('nav.expertise'),
       icon: RiCodeView,
-      href: '#MyExpertise',
+      href: `/${i18n.language}#MyExpertise`,
     },
     {
       id: 'portfolio',
-      label: 'portfolio',
+      label: t('nav.portfolio'),
       icon: GrProjects,
-      href: '#portfolio',
+      href: `/${i18n.language}#portfolio`,
     },
     {
       id: 'MyExperiences',
-      label: 'My Experiences',
+      label: t('nav.experience'),
       icon: FaBriefcase,
-      href: '#MyExperiences',
+      href: `/${i18n.language}#MyExperiences`,
     },
-    { id: 'contact', label: 'Contact', icon: CiMail, href: '#contact' },
+    { id: 'contact', label: t('nav.contact'), icon: CiMail, href: `/${i18n.language}#contact` },
   ];
 
   return (
     <>
       <header
-        className={`fixed top-6 left-1/2 transform -translate-x-1/2 w-[95%] max-w-8xl z-50 
+        className={`print:hidden fixed top-6 left-1/2 transform -translate-x-1/2 w-[95%] max-w-8xl z-50
                    transition-all duration-300 ${scrolled ? 'top-4' : 'top-6'}`}
       >
         <div
@@ -64,7 +68,7 @@ function Header() {
         >
           <div className='flex items-center justify-between p-3 md:p-4'>
             <Link
-              href='#home'
+              href={`/${i18n.language}#home`}
               className='group/logo flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-slate-800/50 
                        transition-all duration-300 relative z-10'
             >
@@ -81,18 +85,18 @@ function Header() {
                 ></div>
               </div>
               <div className='hidden sm:block'>
-                <div className='text-white font-bold text-lg'>Milad</div>
-                <div className='text-amber-400 text-xs'>Frontend Dev</div>
+                <div className='text-white font-bold text-lg'>{t('nav.firstName')}</div>
+                <div className='text-amber-400 text-xs'>{t('nav.shortRole')}</div>
               </div>
             </Link>
-            <nav className='hidden md:flex items-center gap-1'>
+            <nav className='hidden xl:flex text-sm 2xl:text-base items-center gap-1'>
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
                     key={item.id}
                     href={item.href}
-                    className='group/nav relative px-4 py-3 rounded-xl flex items-center gap-2 
+                    className='group/nav relative px-2 2xl:px-4 py-3 rounded-xl flex items-center gap-2
                              text-slate-300 hover:text-white transition-all duration-300'
                   >
                     <div
@@ -112,25 +116,27 @@ function Header() {
                 );
               })}
             </nav>
-            <div className='flex items-center gap-3'>
+            <div className='flex items-center gap-2'>
+              <LanguageSwitch />
               <Link
-                href='/resume.pdf'
-                download
+                href={`/${i18n.language}/resume`}
                 className='group/cv relative hidden sm:flex items-center gap-2 px-5 py-3 rounded-xl 
                          bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold
                          hover:from-amber-600 hover:to-amber-700 transition-all duration-300 
                          hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl z-50'
               >
-                <RiFileDownloadLine className='w-5 h-5' />
-                <span>Download CV</span>
+                <RiFileTextLine className='w-5 h-5' />
+                <span>{t('nav.cv')}</span>
                 <div
                   className='absolute inset-0 rounded-xl border-2 border-amber-400/30 
                               opacity-0 group-hover/cv:opacity-100 transition-opacity duration-300'
                 ></div>
               </Link>
               <button
+                aria-label={t('nav.toggle')}
+                aria-expanded={isMenuOpen}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className='md:hidden p-3 rounded-xl bg-slate-800/50 border border-slate-700/50 
+                className='xl:hidden p-3 rounded-xl bg-slate-800/50 border border-slate-700/50
                          text-slate-300 hover:text-white hover:bg-slate-800 
                          transition-all duration-300'
               >
@@ -143,10 +149,10 @@ function Header() {
             </div>
           </div>
           <div
-            className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out 
+            className={`xl:hidden overflow-hidden transition-all duration-500 ease-in-out
                          ${
                            isMenuOpen
-                             ? 'max-h-96 opacity-100'
+                             ? 'max-h-[75vh] overflow-y-auto opacity-100'
                              : 'max-h-0 opacity-0'
                          }`}
           >
@@ -166,7 +172,7 @@ function Header() {
                       <Icon className='w-5 h-5' />
                       <span className='font-medium'>{item.label}</span>
                       <div
-                        className='ml-auto w-2 h-2 rounded-full bg-amber-500 
+                        className='ms-auto w-2 h-2 rounded-full bg-amber-500
                                     opacity-0 group-hover:opacity-100 transition-opacity duration-300'
                       ></div>
                     </Link>
@@ -175,22 +181,21 @@ function Header() {
 
                
                 <Link
-                  href='/resume.pdf'
-                  download
+                  href={`/${i18n.language}/resume`}
                   onClick={() => setIsMenuOpen(false)}
                   className='group mt-4 flex items-center justify-center gap-2 px-4 py-3 rounded-xl 
                            bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold
                            hover:from-amber-600 hover:to-amber-700 transition-all duration-300'
                 >
-                  <RiFileDownloadLine className='w-5 h-5' />
-                  <span>Download CV</span>
+                  <RiFileTextLine className='w-5 h-5' />
+                  <span>{t('nav.cv')}</span>
                 </Link>
               </div>
             </div>
           </div>
         </div>
       </header>
-      <div className='h-24 md:h-28'></div>
+      <div className='print:hidden h-24 md:h-28'></div>
     </>
   );
 }

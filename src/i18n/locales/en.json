@@ -54,7 +54,7 @@
     "hello": "Hello, I’m",
     "work": "View My Work",
     "scroll": "Scroll Down",
-    "intro": "At Amina Group, I build responsive interfaces with React and Next.js.",
+    "intro": "I build responsive, user-friendly web applications with React and Next.js.",
     "experience_one": "I have {{count}} year of front-end development experience.",
     "experience_other": "I have {{count}} years of front-end development experience.",
     "years_one": "Year Exp",
